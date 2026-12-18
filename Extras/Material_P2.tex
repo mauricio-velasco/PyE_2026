@@ -1,6 +1,6 @@
 \documentclass[12pt]{amsart}
 \pdfoutput=1
-\usepackage{latexsym, amsmath, amssymb, amsthm, bm}
+\usepackage{amsmath, amssymb, amsthm, bm}
 \usepackage{calrsfs}
 \usepackage{subfig}
 
@@ -12,7 +12,6 @@
 \usepackage{mathptmx}
 \usepackage{microtype}
 \usepackage{tikz}
-\renewcommand{\baselinestretch}{1.05}
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue, citecolor=blue]%
     {hyperref}
 \linespread{1.06}
@@ -119,6 +118,7 @@
 \newcommand\jh[1]{{\color{red}(JH: #1)}}
 
 \title{Guía de estudio II (Probabilidad y Estadística)}
+\date{}
 
 \begin{document}
 
@@ -151,12 +151,12 @@ El siguiente Lema reúne algunas propiedades básicas de la función generadora 
 
 En particular, el Lema muestra cómo usar la función generadora de momentos para calcular los momentos de una variable aleatoria.
 
-Adicionalmente el siguiente Lema (del que no es necesario conocer la demostración pero sí el enuncciado) aclara en qué sentido la función generadora de momentos $m_X(t)$ captura la distribución de $X$.
+Adicionalmente el siguiente Lema (del que no es necesario conocer la demostración pero sí el enunciado) aclara en qué sentido la función generadora de momentos $m_X(t)$ captura la distribución de $X$.
 
 \begin{lemma} Las siguientes afirmaciones son verdaderas:
     \begin{enumerate}
         \item Si $X,Y$ son variables aleatorias cuyas funciones generadoras de momento coinciden en algún intervalo alrededor de $t=0$ (i.e. si $m_X(t)=m_Y(t)$ para todo $t\in (-\epsilon,\epsilon)$ para algún $\epsilon>0$) entonces las funciones de distribución acumulada de $X$ y de $Y$ coinciden.
-        \item Sean $(X_n)_{n\in \mathbb{N}}$ y $Z$ variables aleatorias cuyas funciones generadoras de momento existen en algún intervalo $(-\epsilon,\epsilon)$. Si $\lim_{n\rightarrow \infty} m_{X_n}(t) = m_Z(t)$ para todo $t$ en algún intervalo alrededor del orgien entonces para todo $\beta\in\RR$ en la que la función de distribución acumulada de $Z$ sea continua se tiene que 
+        \item Sean $(X_n)_{n\in \mathbb{N}}$ y $Z$ variables aleatorias cuyas funciones generadoras de momento existen en algún intervalo $(-\epsilon,\epsilon)$. Si $\lim_{n\rightarrow \infty} m_{X_n}(t) = m_Z(t)$ para todo $t$ en algún intervalo alrededor del origen entonces para todo $\beta\in\RR$ en la que la función de distribución acumulada de $Z$ sea continua se tiene que 
         \[\lim_{n\rightarrow \infty}\PP\left\{X_n\leq \beta\right\} = \PP\{Z\leq \beta\}\] 
     \end{enumerate}
     
@@ -257,13 +257,13 @@ En particular,
 
 \subsection{Aplicaciones de la función generadora de momentos}
 
-La primera aplicación es uno de los teoremas más útiles de la probabilidad. Explica la ubicuidad de la distribución normal pues captura cómo son las fluctuaciones de la media muestral $\overline{X_n}$ alrededor de la media. La distribución Gaussiana es una descripción universal de las fluctuaciones que resultan de agregar muchas contribuciones aleatorias \emph{de fuentes independientes}.
+La primera aplicación es uno de los teoremas más útiles de la probabilidad. Explica la ubicuidad de la distribución normal. Captura cómo son las fluctuaciones de la media muestral $\overline{X_n}$ alrededor de la media. La distribución Gaussiana es una descripción universal de las fluctuaciones que resultan de agregar muchas contribuciones aleatorias \emph{de fuentes independientes}.
 
 \begin{theorem} {\it Teorema del Límite Central} Suponga que $X_1,\dots, X_n$ son variables aleatorias
 independientes e idénticamente distribuidas, con media $\mu$ y varianza $\sigma^2$, y que
 $m_{X_j}(t)$ existe en algún intervalo alrededor de cero. Si $\overline{X_n}:=\frac{1}{n}\sum_{j=1}^n X_j$,
 entonces 
-\[\frac{\overline{X_n}-\EE[\overline{X_n}]}{\sqrt{{\rm Var}(\overline{X_n})}} = \frac{\overline{X_n}-\mu}{\frac{\sigma}{\sqrt{n}}}\]
+\[\frac{\overline{X_n}-\EE[\overline{X_n}]}{\sqrt{\operatorname{Var}(\overline{X_n})}} = \frac{\overline{X_n}-\mu}{\frac{\sigma}{\sqrt{n}}}\]
 y para todo $\beta\in \RR$
 \[\lim_{n\rightarrow \infty}\PP\left\{ \frac{\overline{X_n}-\mu}{\sigma/\sqrt{n}}\leq \beta\right\}=\Phi(\beta),
 \]
@@ -287,11 +287,13 @@ de donde
 =\exp\!\left(n\log\left(1+\frac{t^2}{2n}+O\!\left(\frac{1}{n^{3/2}}\right)\right)\right).
 \]
 Puesto que $n\log\left(1+\frac{t^2}{2n}+O\!\left(\frac{1}{n^{3/2}}\right)\right)\to \frac{t^2}{2}$ cuando
-$n\to\infty$, se sigue que
+$n\to\infty$ (pues $\log(1+u)=u+O(u^2)$ para $u\to 0$), se sigue que
 \[
 \lim_{n\to\infty}\left(m_{X_1}\left(\frac{t}{\sigma\sqrt{n}}\right)\right)^n = e^{t^2/2},
 \]
-que, por el ejemplo~\ref{ex: Gauss}, es la función generadora de momentos de la normal estándar.
+que, por el ejemplo~\ref{ex: Gauss}, es la función generadora de momentos de la normal estándar. Por el Lema anterior (ítem 2), esto implica
+\[\lim_{n\to\infty}\PP\left\{\frac{\overline{X_n}-\mu}{\sigma/\sqrt{n}}\leq \beta\right\}=\Phi(\beta),\]
+lo cual completa la demostración.
 \end{proof}
 
 \section{Estadística paramétrica}
@@ -329,7 +331,7 @@ Disponemos de una muestra de tamaño $n$ de la cantidad de interés (las alturas
 
 \begin{definition} \label{def: insesgado} Un estimador insesgado de una función  $\tau(\theta)$ de los parámetros de la familia es una función $T(X_1,\dots, X_n)$ de la muestra que cumple 
     \[\forall \theta \left(\EE_\theta[T(X_1,\dots, X_n)]= \tau(\theta)\right) \]
-    donde $\EE_\theta[\bullet]$ significa que el valor esperado esta siendo calculado asumiendo que las $X_i$ tienen la distribución resultante de asumir que la distribución poblacional esta la dada por el parámetro $\theta$.    
+    donde $\EE_\theta[\bullet]$ significa que el valor esperado está siendo calculado asumiendo que las $X_i$ tienen la distribución resultante de asumir que la distribución poblacional está dada por el parámetro $\theta$.    
 \end{definition}
 
 El siguiente Teorema es muy importante pues provee algunos ejemplos básicos de estimadores insesgados. La calidad de un estimador insesgado depende de su distribución y en particular de qué tan concentrada se encuentre alrededor de su media, así que es útil conocer las distribuciones de estimadores como se hace en la parte $(3)$.
@@ -349,11 +351,11 @@ El siguiente Teorema es muy importante pues provee algunos ejemplos básicos de 
 
 \subsection{Intervalos de confianza y pruebas de hipótesis}
 
-Nuestro estimador $T(X_1,\dots, X_n)$ del parámetro real $\theta^*$ es una función de las muestras y, por lo tanto, es una variable aleatoria. Cuando evaluamos $T$ en una realización de la muestra obtenemos un número y nos gustaría cuantificar qué tan lejos esta ese número del valor real $\tau(\theta^*)$, o al menos garantizar que esta cerca con una probabilidad razonable. Los intervalos de confianza son una manera concreta de realizar esta idea. Más precisamente,
+Nuestro estimador $T(X_1,\dots, X_n)$ de $\tau(\theta^*)$ es una función de las muestras y, por lo tanto, es una variable aleatoria. Cuando evaluamos $T$ en una realización de la muestra obtenemos un número y nos gustaría cuantificar qué tan lejos esta ese número del valor real $\tau(\theta^*)$, o al menos garantizar que esta cerca con una probabilidad razonable. Los intervalos de confianza son una manera concreta de realizar esta idea. Más precisamente,
 
 \begin{definition} Dado un número $\alpha\in (0,1)$, decimos que dos estimadores $L(X_1,\dots, X_n)$ y $U(X_1,\dots, X_n)$ definen un \emph{intervalo de confianza} $1-\alpha$  para el parámetro $\tau(\theta)$ si para todo $\theta\in \Theta$ sucede que
     \[\PP_{\theta}\left\{ L(X_1,\dots, X_n)\leq \tau(\theta) \leq U(X_1,\dots, X_n)\right\}=1-\alpha\]
-donde la probabilidad $\PP_{\theta}$ se calcula asumiendo que la muestra $X_i$ es una sucesión independiente que tiene la distribución de nuestro modelo con parámetro $\theta$. Como el valor verdadero $\theta^*$ es desconocido, exigimos esta igualdad para todos los valores posibles de $\theta$; en particular se cumple para $\theta=\theta^*$.    
+donde la probabilidad $\PP_{\theta}$ se calcula asumiendo que las variables $X_1,\dots,X_n$ son independientes y tienen la distribución de nuestro modelo con parámetro $\theta$. Como el valor verdadero $\theta^*$ es desconocido, exigimos esta igualdad para todos los valores posibles de $\theta$; en particular se cumple para $\theta=\theta^*$.    
 \end{definition}
 
 
@@ -374,7 +376,9 @@ Es importante interpretar correctamente este resultado: el valor verdadero $\mu$
 Si en cambio usamos el segundo modelo (con $\sigma^2$ también desconocida), reemplazamos $\sigma$ por $S$ y, por la parte (3c) del Teorema anterior, $z_{1-\alpha/2}$ por el cuantil $t_{n-1,1-\alpha/2}$ de la distribución t de Student con $n-1$ grados de libertad, obteniendo el intervalo $\overline{X_n}\pm t_{n-1,1-\alpha/2}\frac{S}{\sqrt{n}}$.
 \end{examplex}
 
-Las \emph{pruebas de hipótesis} responden a una pregunta distinta, aunque relacionada: en lugar de estimar el valor verdadero $\theta^*$, queremos decidir, a partir de la muestra, si los datos son compatibles con una afirmación concreta sobre $\theta^*$. Trabajamos en el mismo contexto que en la Definición~\ref{def: insesgado}: tenemos un modelo paramétrico que depende de $\theta\in\Theta$, una muestra $X_1,\dots,X_n$ de variables independientes con la distribución poblacional, y escribimos $\PP_\theta\{\bullet\}$ para indicar que la probabilidad se calcula suponiendo que la distribución poblacional es la dada por el parámetro $\theta$. Partimos el conjunto de parámetros en dos partes disjuntas $\Theta=\Theta_0\cup\Theta_1$ y planteamos la \emph{hipótesis nula} $H_0:\theta^*\in\Theta_0$ frente a la \emph{hipótesis alternativa} $H_1:\theta^*\in\Theta_1$. Una \emph{prueba} consiste en un estadístico $T(X_1,\dots,X_n)$ y una \emph{región de rechazo} $R$: si el valor observado de $T$ cae en $R$ rechazamos $H_0$; en caso contrario decimos que los datos no aportan evidencia suficiente para rechazarla (lo cual \emph{no} es lo mismo que afirmar que $H_0$ es verdadera). Como la muestra es aleatoria podemos equivocarnos de dos maneras: rechazar $H_0$ cuando es verdadera (\emph{error de tipo I}) o no rechazarla cuando es falsa (\emph{error de tipo II}). El enfoque clásico consiste en garantizar primero que el error de tipo I tenga probabilidad pequeña, sea cual sea el valor del parámetro compatible con $H_0$.
+Las \emph{pruebas de hipótesis} responden a una pregunta distinta, aunque relacionada: en lugar de estimar el valor verdadero $\theta^*$, queremos decidir, a partir de la muestra, si los datos son compatibles con una afirmación concreta sobre $\theta^*$. Trabajamos en el mismo contexto que en la Definición~\ref{def: insesgado}: tenemos un modelo paramétrico que depende de $\theta\in\Theta$, una muestra $X_1,\dots,X_n$ de variables independientes con la distribución poblacional, y escribimos $\PP_\theta\{\bullet\}$ para indicar que la probabilidad se calcula suponiendo que la distribución poblacional es la dada por el parámetro $\theta$. Partimos el conjunto de parámetros en dos partes disjuntas $\Theta=\Theta_0\cup\Theta_1$ y planteamos la \emph{hipótesis nula} $H_0:\theta^*\in\Theta_0$ frente a la \emph{hipótesis alternativa} $H_1:\theta^*\in\Theta_1$. Una \emph{prueba} consiste en un estadístico $T(X_1,\dots,X_n)$ y una \emph{región de rechazo} $R$: si el valor observado de $T$ cae en $R$ rechazamos $H_0$; en caso contrario decimos que los datos no aportan evidencia suficiente para rechazarla (lo cual \emph{no} es lo mismo que afirmar que $H_0$ es verdadera).
+
+Como la muestra es aleatoria podemos equivocarnos de dos maneras: rechazar $H_0$ cuando es verdadera (\emph{error de tipo I}) o no rechazarla cuando es falsa (\emph{error de tipo II}). El enfoque clásico consiste en garantizar primero que el error de tipo I tenga probabilidad pequeña, sea cual sea el valor del parámetro compatible con $H_0$.
 
 \begin{definition} Dado $\alpha\in(0,1)$, decimos que la prueba con estadístico $T$ y región de rechazo $R$ tiene \emph{nivel de significación} $\alpha$ si
     \[\forall \theta\in\Theta_0\quad \left(\PP_\theta\left\{T(X_1,\dots,X_n)\in R\right\}\leq \alpha\right).\]
@@ -418,7 +422,7 @@ El último término no depende de $\lambda$, así que no influye en la maximizac
 \[\ell'(\lambda)=-n+\frac{1}{\lambda}\sum_{j=1}^n x_j,\]
 y la ecuación de verosimilitud $\ell'(\lambda)=0$ tiene la única solución
 \[\widehat{\lambda}=\frac{1}{n}\sum_{j=1}^n x_j=\overline{x}.\]
-Si $\sum_j x_j>0$ esta solución es un máximo global: $\ell''(\lambda)=-\frac{1}{\lambda^2}\sum_j x_j<0$ para todo $\lambda>0$, así que $\ell$ es estrictamente cóncava (equivalentemente, $\ell'(\lambda)>0$ para $\lambda<\overline{x}$ y $\ell'(\lambda)<0$ para $\lambda>\overline{x}$). Si todos los conteos son cero, $\ell(\lambda)=-n\lambda$ es decreciente y el supremo se alcanza cuando $\lambda\to 0$; en ese caso se adopta la convención $\widehat{\lambda}=0=\overline{x}$. En conclusión, el estimador de máxima verosimilitud de $\lambda$ es la media muestral
+Si $\sum_j x_j>0$ ésta solución es un máximo global: $\ell''(\lambda)=-\frac{1}{\lambda^2}\sum_j x_j<0$ para todo $\lambda>0$, así que $\ell$ es estrictamente cóncava (equivalentemente, $\ell'(\lambda)>0$ para $\lambda<\overline{x}$ y $\ell'(\lambda)<0$ para $\lambda>\overline{x}$). Si todos los conteos son cero, $\ell(\lambda)=-n\lambda$ es decreciente y el supremo se alcanza cuando $\lambda\to 0$; en ese caso se adopta la convención $\widehat{\lambda}=0=\overline{x}$. En conclusión, el estimador de máxima verosimilitud de $\lambda$ es la media muestral
 \[\widehat{\lambda}(X_1,\dots,X_n)=\overline{X_n}.\]
 Por ejemplo, si en $n=5$ minutos observamos $2,0,3,1,4$ llamadas, la estimación es $\widehat{\lambda}=\frac{10}{5}=2$ llamadas por minuto.
 

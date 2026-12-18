@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.9.28)  21 NOV 2026 20:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.9.28)  22 NOV 2026 12:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -117,28 +117,21 @@ LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 \thm@headsep=\skip57
 \dth@everypar=\toks27
 )
-(/usr/share/texlive/texmf-dist/tex/latex/base/latexsym.sty
-Package: latexsym 1998/08/17 v2.2e Standard LaTeX package (lasy symbols)
-\symlasy=\mathgroup6
-LaTeX Font Info:    Overwriting symbol font `lasy' in version `bold'
-(Font)                  U/lasy/m/n --> U/lasy/b/n on input line 52.
-)
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
 )
 (/usr/share/texlive/texmf-dist/tex/latex/tools/bm.sty
 Package: bm 2023/07/08 v1.2f Bold Symbol Support (DPC/FMi)
-\symboldoperators=\mathgroup7
-\symboldletters=\mathgroup8
-\symboldsymbols=\mathgroup9
+\symboldoperators=\mathgroup6
+\symboldletters=\mathgroup7
+\symboldsymbols=\mathgroup8
 Package bm Info: No bold for \OMX/cmex/m/n, using \pmb.
 Package bm Info: No bold for \U/msa/m/n, using \pmb.
 Package bm Info: No bold for \U/msb/m/n, using \pmb.
-\symboldlasy=\mathgroup10
 LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
 )
 (/usr/share/texlive/texmf-dist/tex/latex/calrsfs/calrsfs.sty
-\symrsfscript=\mathgroup11
+\symrsfscript=\mathgroup9
 )
 (/usr/share/texlive/texmf-dist/tex/latex/subfig/subfig.sty
 Package: subfig 2005/06/28 ver: 1.3 subfig package
@@ -283,8 +276,8 @@ LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
 (Font)                  OMX/cmex/m/n --> OMX/ztmcm/m/n on input line 31.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
 (Font)                  OMX/cmex/m/n --> OMX/ztmcm/m/n on input line 31.
-\symbold=\mathgroup12
-\symitalic=\mathgroup13
+\symbold=\mathgroup10
+\symitalic=\mathgroup11
 LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 34.
 LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 35.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
@@ -844,16 +837,6 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 123
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for U+lasy on input line 12
-3.
-
-(/usr/share/texlive/texmf-dist/tex/latex/base/ulasy.fd
-File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
-)
-LaTeX Font Info:    Font shape `U/lasy/b/n' in size <7.4> not available
-(Font)              Font shape `U/lasy/m/n' tried instead on input line 123.
-LaTeX Font Info:    Font shape `U/lasy/b/n' in size <6> not available
-(Font)              Font shape `U/lasy/m/n' tried instead on input line 123.
 LaTeX Font Info:    Trying to load font information for OMS+rsfs on input line 
 123.
 
@@ -971,10 +954,6 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Font shape `U/lasy/b/n' in size <9> not available
-(Font)              Font shape `U/lasy/m/n' tried instead on input line 131.
-LaTeX Font Info:    Font shape `U/lasy/b/n' in size <7> not available
-(Font)              Font shape `U/lasy/m/n' tried instead on input line 131.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 131.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
@@ -983,15 +962,7 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 131.
  [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf
 -dist/fonts/enc/dvips/base/8r.enc}] [2] [3] [4] [5]
-Overfull \hbox (5.97203pt too wide) in paragraph at lines 352--353
- \T1/ptm/m/n/12 (-20) 2.1.\T1/ptm/b/n/12 (-20) Intervalos de con-fi-anza y prue
--bas de hipóte-sis.[][] \T1/ptm/m/n/12 (-20) Nue-stro es-ti-mador $\OML/ztmcm/m
-/it/12 T\OT1/ztmcm/m/n/12 (\OML/ztmcm/m/it/12 X[]; [] ; X[]\OT1/ztmcm/m/n/12 )$
- \T1/ptm/m/n/12 (-20) del parámetro
- []
-
-
-Overfull \hbox (11.27057pt too wide) in paragraph at lines 354--355
+Overfull \hbox (11.27057pt too wide) in paragraph at lines 356--357
 [][]\T1/ptm/b/n/12 (-20) Definición 2.4. []\T1/ptm/m/n/12 (-20) Dado un número 
 $\OML/ztmcm/m/it/12  \OMS/ztmcm/m/n/12 2 \OT1/ztmcm/m/n/12 (0\OML/ztmcm/m/it/1
 2 ; \OT1/ztmcm/m/n/12 1)$\T1/ptm/m/n/12 (-20) , dec-i-mos que dos es-ti-madores
@@ -1000,7 +971,7 @@ tmcm/m/n/12 )$ \T1/ptm/m/n/12 (-20) y $\OML/ztmcm/m/it/12 U\OT1/ztmcm/m/n/12 (\
 OML/ztmcm/m/it/12 X[]; [] ; X[]\OT1/ztmcm/m/n/12 )$
  []
 
-[6] [7] [8] [9] (./Material_P2.aux)
+[6] [7] [8] [9] [10] (./Material_P2.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -1009,13 +980,13 @@ Package rerunfilecheck Info: File `Material_P2.out' has not changed.
 (rerunfilecheck)             Checksum: 2AC4B8E72524D23501B28205A43F7812;1346.
  ) 
 Here is how much of TeX's memory you used:
- 27098 strings out of 474222
- 484145 string characters out of 5748733
- 1939975 words of memory out of 5000000
- 48462 multiletter control sequences out of 15000+600000
- 622916 words of font info for 272 fonts, out of 8000000 for 9000
+ 27042 strings out of 474222
+ 482968 string characters out of 5748733
+ 1940975 words of memory out of 5000000
+ 48413 multiletter control sequences out of 15000+600000
+ 622301 words of font info for 267 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
- 102i,9n,107p,1580b,760s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 102i,9n,107p,1233b,708s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texli
@@ -1027,10 +998,10 @@ ype1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/
 usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/
 share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/t
 exmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Material_P2.pdf (9 pages, 160856 bytes).
+Output written on Material_P2.pdf (10 pages, 161605 bytes).
 PDF statistics:
- 188 PDF objects out of 1000 (max. 8388607)
- 151 compressed objects within 2 object streams
- 52 named destinations out of 1000 (max. 500000)
+ 192 PDF objects out of 1000 (max. 8388607)
+ 154 compressed objects within 2 object streams
+ 53 named destinations out of 1000 (max. 500000)
  37941 words of extra memory for PDF output out of 42996 (max. 10000000)
 

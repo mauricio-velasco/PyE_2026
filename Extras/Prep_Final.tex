@@ -1,0 +1,182 @@
+\documentclass[12pt]{amsart}
+\pdfoutput=1
+\usepackage{amsmath, amssymb, amsthm, bm}
+\usepackage{calrsfs}
+\usepackage{subfig}
+
+\usepackage[mathscr]{eucal}
+\usepackage{mathtools}
+\usepackage{paralist}
+\usepackage[alphabetic]{amsrefs}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue, citecolor=blue]%
+    {hyperref}
+\linespread{1.06}
+%%--LAYOUT--------------------------------------------------------------------
+\usepackage[paperwidth=8.5in, paperheight=11in, inner=2.5cm, outer=2.5cm,% 
+    top=2.5cm, bottom=2.5cm]{geometry}
+%%--OTHER ENVIRONMENTS--------------------------------------------------------
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}[lemma]{Teorema}
+\newtheorem{corollary}[lemma]{Corolario}
+\newtheorem{proposition}[lemma]{Proposición}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definición}
+\newtheorem{remark}[lemma]{Observación}
+\newtheorem{examplex}[lemma]{Ejemplo}
+\newtheorem{procedure}[lemma]{Procedure}
+
+\newenvironment{exm}
+  {\pushQED{\qed}\renewcommand{\qedsymbol}{$\diamond$}\examplex}
+  {\popQED\endexamplex}
+\newtheorem{question}[lemma]{Question}
+\newtheorem{conjecture}[lemma]{Conjecture}
+\newtheorem{Construction}[lemma]{Construction}
+\newtheorem{algorithm}[lemma]{Algorithm}
+%\theoremstyle{remark}
+\newcommand{\define}[1]{{\bfseries\itshape #1}}
+%%--MATH----------------------------------------------------------------------
+\newcommand{\relphantom}[1]{\mathrel{\phantom{#1}}}
+\newcommand{\abs}[1]{\ensuremath{\left| #1 \right|}}
+%\newcommand{\norm}[1]{\ensuremath{\left\| #1 \right\|}}
+\newcommand{\ideal}[1]{\ensuremath{\left\langle #1 \right\rangle}}
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\newcommand{\coloneq}{\ensuremath{\mathrel{\mathop :}=}}
+\newcommand{\transpose}{\ensuremath{\textsf{\upshape T}}} 
+%% Blackboard bolds symbols
+\renewcommand{\AA}{\ensuremath{\mathbb{A}}} 
+\newcommand{\CC}{\ensuremath{\mathbb{C}}} 
+\newcommand{\kk}{\ensuremath{\Bbbk}} 
+\newcommand{\NN}{\ensuremath{\mathbb{N}}}
+\newcommand{\PP}{\ensuremath{\mathbb{P}}} 
+\newcommand{\QQ}{\ensuremath{\mathbb{Q}}} 
+\newcommand{\RR}{\ensuremath{\mathbb{R}}} 
+\newcommand{\EE}{\ensuremath{\mathbb{E}}} 
+
+\renewcommand{\P}{\ensuremath{P}} 
+\newcommand{\Q}{\ensuremath{Q}} 
+
+%\renewcommand{\SS}{\ensuremath{\mathbb{S}}} 
+\newcommand{\ZZ}{\ensuremath{\mathbb{Z}}} 
+%% Script symbols
+\newcommand{\sC}{\ensuremath{\mathcal{C}}}
+\newcommand{\sE}{\ensuremath{\mathcal{E}}}
+\newcommand{\sF}{\ensuremath{\mathcal{F}}}
+\newcommand{\calF}{\ensuremath{\mathcal{F}}}
+\newcommand{\calL}{\ensuremath{\mathcal{L}}}
+
+\newcommand{\sH}{\ensuremath{\mathcal{H}}}
+\newcommand{\sL}{\ensuremath{\mathcal{L}}}
+\newcommand{\sO}{\ensuremath{\mathcal{O}}}
+
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Osh}{{\mathcal O}}
+\newcommand{\Ish}{{\mathcal I}}
+\newcommand{\calI}{{\mathcal I}}
+
+%% Operators
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\coker}{Coker}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Cox}{Cox}
+\DeclareMathOperator{\depth}{depth}
+\DeclareMathOperator{\gon}{gon}
+\DeclareMathOperator{\Grass}{Gr}
+\DeclareMathOperator{\green}{\textit{a}}
+\DeclareMathOperator{\HH}{H}
+\DeclareMathOperator{\HHH}{\mathbb{H}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Image}{Im}
+\DeclareMathOperator{\kept}{\lambda}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\len}{\ell}
+\DeclareMathOperator{\py}{py}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\pr}{p}
+\DeclareMathOperator{\qp}{qp}
+\DeclareMathOperator{\qr}{qr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\reg}{reg}
+\DeclareMathOperator{\Sos}{\Sigma}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\sw}{sw}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\topint}{int}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\tw}{tw}
+\DeclareMathOperator{\variety}{V}
+%% Personalized comments
+\newcommand\mv[1]{{\color{blue}(MV: #1)}}
+\newcommand\mve[1]{{\color{red}(MV: #1)}}
+\newcommand\jh[1]{{\color{red}(JH: #1)}}
+
+\title{Preguntas de preparación para el examen final (Teórico de Probabilidad y Estadística)}
+\date{}
+
+\begin{document}
+\maketitle
+
+{\bf Metodología del examen teórico} El día del examen cada estudiante sorteará uniformemente dos de los temas de abajo. El estudiante deberá dar una presentación coherente del tema (15 mins cada tema) y luego responder preguntas de los examinadores. Se espera que las presentaciones contengan tanto ejemplos concretos como teoremas generales y las preguntas pueden incluir tanto cálculos específicos como demostraciones vistas en clase. La duración estimada del examen es de una hora.
+
+\section{Temas de interés:}
+
+\begin{enumerate}
+    \item {\bf Probabilidad Discreta:}
+    \begin{enumerate}
+        \item Explique el concepto de espacio de probabilidad finito $(\Omega,\mathcal{F},\mathbb{P})$ con la medida uniforme.
+        \item Explique el razonamiento en el cálculo de las probabilidades de las manos del póker.
+        \item Explique los intentos de Bernoulli (Bernoulli trials).
+    \end{enumerate}
+    \item {\bf Distribuciones de probabilidad:}
+    \begin{enumerate}
+        \item Qué es una distribución de probabilidad discreta/continua en $\mathbb{R}$?
+        \item Defina el valor esperado y varianza de una distribución de estas. Enuncie sus propiedades principales.
+        \item Dé ejemplos de las distribuciones de probabilidad más usadas en estadística en $1D$. Calcule sus valores esperados y varianzas.
+        \item Cómo se calcula la distribución de una función $f(X)$ de una variable aleatoria $X$? 
+        \item Cómo varía la teoría cuando consideramos variables aleatorias en muchas dimensiones?
+        \item Explique el concepto de independencia de un par de variables aleatorias $(X,Y)$.
+        \item Deduzca la densidad de una variable aleatoria normal multidimensional como resultado de aplicar una transformación lineal $AX$ a un vector $X$ cuyas componentes son variables aleatorias gaussianas normales estándar.
+    \end{enumerate}
+
+    \item {\bf Función generadora de momento}
+    \begin{enumerate}
+        \item Defina la función generadora de momentos $m_X(t)$ de una variable aleatoria $X$ en $\RR$.
+        \item Explique cómo usar el conocimiento de $m_X(t)$ para calcular los momentos de una variable aleatoria.
+        \item Dé ejemplos del cálculo de las funciones generadoras de momento para las distribuciones de probabilidad más comunes en estadística.
+    \end{enumerate}
+
+
+
+    \item {\bf Desigualdades de concentración y Teorema del límite central}
+    \begin{enumerate}
+        \item Enuncie y demuestre las desigualdades de Markov y Chebyshev.
+        \item Enuncie y demuestre la ley débil de grandes números para variables i.i.d con varianza finita.
+        \item Enuncie y demuestre el teorema del límite central para variables aleatorias cuya función característica existe en un intervalo alrededor de cero.
+    \end{enumerate}
+    
+    \item {\bf Pruebas de hipótesis}
+    \begin{enumerate}
+        \item Explique las definiciones básicas de la {\it estadística paramétrica} (distribución poblacional, modelo paramétrico) y sus hipótesis fundamentales. Explique estas ideas proponiendo varios modelos para el problema de determinar la altura en una población.
+        \item Defina el concepto de estimador insesgado para un parámetro del modelo paramétrico en consideración.
+        \item Demuestre el Teorema 2.3 del material de preparación para el Parcial 2.
+        \item Explique el concepto de intervalo de confianza para un estimador de un parámetro.
+        \item Explique el concepto de prueba de hipótesis $H_0: \mu=\mu_0$ vs $H_a:\mu\neq \mu_0$ donde $\mu$ es un parámetro de nuestro modelo.
+        \item Explique el rol de las distribuciones chi-cuadradas y la distribución $t$ de Student en pruebas de hipótesis asociadas a modelos paramétricos que usan la distribución normal. 
+        \item Explique qué es la estimación por máxima verosimilitud, definiendo la función de verosimilitud y el estimador mismo.
+        \item Dé dos ejemplos de estimadores obtenidos mediante el método de máxima verosimilitud. 
+        \item Si un estimador se obtiene mediante el método de máxima verosimilitud entonces es automáticamente insesgado? Justifique su respuesta.
+    \end{enumerate}
+
+
+\end{enumerate}
+
+
+
+\end{document}
